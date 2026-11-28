@@ -1,0 +1,24 @@
+{
+  "doctype": "DocType",
+  "name": "Ledger Gate Review",
+  "module": "Ledger Gate",
+  "engine": "InnoDB",
+  "autoname": "hash",
+  "field_order": [
+    "purchase_order", "decision", "reviewer", "review_note",
+    "order_fingerprint", "company_currency", "review_amount", "review_limit"
+  ],
+  "fields": [
+    {"fieldname": "purchase_order", "label": "Purchase Order", "fieldtype": "Link", "options": "Purchase Order", "reqd": 1, "search_index": 1},
+    {"fieldname": "decision", "label": "Decision", "fieldtype": "Select", "options": "Approved\nChanges requested", "reqd": 1},
+    {"fieldname": "reviewer", "label": "Reviewer", "fieldtype": "Link", "options": "User", "reqd": 1},
+    {"fieldname": "review_note", "label": "Review Note", "fieldtype": "Small Text"},
+    {"fieldname": "order_fingerprint", "label": "Order Fingerprint", "fieldtype": "Data", "length": 64, "reqd": 1},
+    {"fieldname": "company_currency", "label": "Company Currency", "fieldtype": "Link", "options": "Currency", "reqd": 1},
+    {"fieldname": "review_amount", "label": "Order Amount", "fieldtype": "Currency", "options": "company_currency", "reqd": 1},
+    {"fieldname": "review_limit", "label": "Review Limit", "fieldtype": "Currency", "options": "company_currency", "reqd": 1}
+  ],
+  "permissions": [],
+  "sort_field": "creation",
+  "sort_order": "DESC"
+}
