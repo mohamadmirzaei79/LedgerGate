@@ -1,0 +1,10 @@
+{
+  "doctype": "Page",
+  "name": "ledger-gate",
+  "page_name": "ledger-gate",
+  "title": "LedgerGate",
+  "module": "Ledger Gate",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [{"role": "Purchase User"}, {"role": "Purchase Manager"}, {"role": "System Manager"}]
+}
