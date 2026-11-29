@@ -17,7 +17,7 @@ def _allowed_orders(statuses):
         filters={"docstatus": ["in", statuses]},
         fields=["name", "company", "supplier", "supplier_name", "transaction_date", "schedule_date", "base_grand_total", "docstatus"],
         order_by="modified desc, name desc",
-        limit_page_length=SCAN_LIMIT + 1,
+        page_length=SCAN_LIMIT + 1,
     )
 
 
@@ -72,7 +72,7 @@ def get_order(name: str):
             filters={"purchase_order": order.name},
             fields=HISTORY_FIELDS,
             order_by="creation desc, name desc",
-            limit_page_length=25,
+            page_length=25,
         ),
     }
 
@@ -87,7 +87,7 @@ def get_activity():
         filters={"purchase_order": ["in", [order.name for order in orders[:SCAN_LIMIT]]]},
         fields=HISTORY_FIELDS,
         order_by="creation desc, name desc",
-        limit_page_length=80,
+        page_length=80,
     )
 
 
