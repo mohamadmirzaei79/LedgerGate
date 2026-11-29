@@ -233,13 +233,26 @@ export function mountWorkspace(root, source) {
         const request = state.request;
         const panel = view("activity");
         panel.innerHTML = `<header class="lg-sheet-header"><div><p class="lg-kicker">Purchasing</p>
-            <h1 tabindex="-1">Decision log<span>.</span></h1><p class="lg-caption">Recent approvals and change requests.</p></div></header>
+            <h1 tabindex="-1">Decision log<span>.</span></h1><p class="lg-caption">Recent approvals and change requests.</p></div>
+            <button class="lg-button" type="button" data-export disabled>Download log (.json)</button></header>
             <div class="lg-event-body"><p class="lg-empty">Loading decisions…</p></div>`;
         const activity = await source.activity();
         if (request !== state.request) return;
         panel.querySelector(".lg-event-body").innerHTML = activity.length ?
             `<ul class="lg-events lg-log-events">${activity.map((item) => historyRow(item, true)).join("")}</ul>` :
             '<p class="lg-empty">There are no decisions to show.</p>';
+        const download = panel.querySelector("[data-export]");
+        download.disabled = !activity.length;
+        download.onclick = () => {
+            const exportedAt = new Date().toISOString();
+            const report = { mode: source.mode, exportedAt, decisions: activity };
+            const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }));
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "ledgergate-decisions-" + exportedAt.slice(0, 10) + ".json";
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        };
         focusView();
     }
 
@@ -338,6 +351,7 @@ export function mountWorkspace(root, source) {
     });
 
     renderRows();
+    if (isDemo && new URLSearchParams(location.search).get("view") === "log") state.tab = "activity";
     void refresh();
     return { refresh };
 }
