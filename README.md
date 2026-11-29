@@ -2,7 +2,7 @@
 
 LedgerGate adds a spend approval desk to ERPNext. Buyers can see which draft purchase orders need approval, reviewers can record a decision with context, and ERPNext enforces company policy whenever an order is submitted.
 
-[Try the interactive demo](https://mohamadmirzaei79.github.io/LedgerGate/) · [Installation](#install-on-erpnext-v15)
+[Try the interactive demo](https://mohamadmirzaei79.github.io/LedgerGate/) · [Installation](#install-on-erpnext-v16)
 
 The workspace adapts a Google Stitch concept into a responsive docket. Search and filter the order register, then open a dedicated review page to inspect the order and record your decision. The Frappe Desk page and browser demo share the same UI. [View the Stitch concept](docs/stitch-concept.webp).
 
@@ -26,9 +26,9 @@ The demo runs in the browser using fictional records. **Reset demo** restores th
 
 The submission rule runs on the server. The decision endpoint checks both the order digest and the latest review under a database lock, so a stale browser cannot overwrite a newer decision. Review history is exposed through the workspace for orders the signed-in user can read.
 
-## Install on ERPNext v15
+## Install on ERPNext v16
 
-From an existing Frappe Bench with ERPNext v15 installed on a development site:
+From an existing Frappe Bench running Frappe and ERPNext `version-16` on a development site. Frappe v16 requires Python 3.14+ and Node.js 24+.
 
 ```bash
 bench get-app ledger_gate https://github.com/mohamadmirzaei79/LedgerGate.git
